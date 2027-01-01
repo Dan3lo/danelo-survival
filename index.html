@@ -192,7 +192,7 @@
   <div class="summary" id="summary"></div>
 
   <style>
-    .adjPanel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:18px;display:block;}
+    .adjPanel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-bottom:18px;display:none;}
     .adjPanel.open{display:block;animation:fadeSlideIn .25s ease both;}
     .adjPanel h4{margin:0 0 10px;font-size:13.5px;color:var(--muted);}
     .adjrow{display:grid;grid-template-columns:20px 1fr 110px 130px 26px;gap:7px;align-items:center;margin-bottom:7px;}
@@ -213,9 +213,6 @@
       border-radius:8px;padding:3px;font-size:10.5px;margin:2px 0 6px;cursor:pointer;opacity:0;max-height:0;overflow:hidden;
       transition:opacity .15s ease,max-height .15s ease,padding .15s ease,margin .15s ease;}
     .adjBlock:hover .insertRowBtn,.insertRowBtn:hover,.insertRowBtn:focus{opacity:1;max-height:24px;padding:4px;}
-    .insertRowBtnBottom{display:block;width:100%;background:transparent;border:1px dashed var(--accent2);color:var(--accent2);
-      border-radius:8px;padding:7px;font-size:11.5px;margin-top:4px;cursor:pointer;}
-    .insertRowBtnBottom:hover{background:color-mix(in srgb, var(--accent2) 12%, transparent);}
     #barchart{cursor:default;}
     .barTooltip{position:absolute;pointer-events:none;opacity:0;transition:opacity .12s ease;
       background:var(--card2);border:1px solid var(--accent2);border-radius:10px;padding:8px 11px;
@@ -224,7 +221,7 @@
     .barTooltip b{color:var(--accent2);}
     .adjrow .delrow:hover{color:var(--bad);}
   </style>
-  <div class="adjPanel" id="adjPanel">
+  <div class="adjPanel open" id="adjPanel">
     <h4>➕ Additional budget (bonuses, extra funds, etc.)</h4>
     <div id="adjRows"></div>
     <button class="minibtn" id="btnAddAdj">+ Add entry</button>
@@ -1091,12 +1088,6 @@
 
       scroller.appendChild(block);
     });
-
-    var insBottom=document.createElement("button"); insBottom.className="insertRowBtnBottom";
-    insBottom.textContent="⊕ Add row at this position (end)";
-    insBottom.title="Insert a new blank add-on at the end";
-    insBottom.addEventListener("click",function(){ insertAt(s.adjustments.length); });
-    scroller.appendChild(insBottom);
 
     outer.appendChild(scroller);
   }
